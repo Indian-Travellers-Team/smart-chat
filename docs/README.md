@@ -114,7 +114,7 @@ Configuration is loaded from `config/config.go`.
 
 - non-production mode uses local defaults and Gin debug mode
 - production mode fetches parameters from AWS SSM in `ap-south-1`
-- notable config areas: database, OpenAI, notification service, auth service, Indian Travellers API, Slack, email
+- notable config areas: database, OpenAI, notification service, token validation (`AuthServiceBaseURL`, the ITT CMS), Indian Travellers API, Slack, email
 
 For future changes, prefer externalized secrets and environment-specific configuration rather than adding more inline defaults.
 
@@ -137,7 +137,7 @@ Because migrations are executed at process start, migration files should be idem
 - OpenAI via `github.com/sashabaranov/go-openai`
 - Indian Travellers API
 - notification service
-- Zitadel-backed auth-service token validation
+- ITT CMS token validation (replaced the Zitadel-backed auth-service)
 - Slack webhooks
 - AWS SSM in production
 - cron for scheduled jobs

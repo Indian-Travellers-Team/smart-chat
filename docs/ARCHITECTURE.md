@@ -62,7 +62,7 @@ The `v2/client` layer supports internal operations:
 - assignment linking between auth users and conversations
 - assignment tracking updates with Slack notification side effects
 
-Token validation for these routes is delegated to the auth-service integration in `internal/authservice/zitadel` rather than local JWT parsing.
+Token validation for these routes is delegated to the ITT CMS (`POST /api/v1/token/validate`) through the client in `internal/authservice/zitadel`, rather than local JWT parsing. The package name is historical: it first served the Zitadel-backed auth-service. `SyncingValidator` in `internal/services/auth_user_conversation` then creates or updates the caller's `auth_users` row from the CMS answer, so users and roles are managed in the CMS only.
 
 ## Core Domain Model
 
@@ -153,9 +153,9 @@ Slack is used for at least two classes of events:
 - alerting on failures or unexpected states
 - notifications for new conversations and assignment tracking updates
 
-### Auth Service / Zitadel
+### ITT CMS (token validation)
 
-Internal endpoints validate bearer tokens through the auth-service integration. This keeps identity resolution centralized outside this repository.
+Internal endpoints validate bearer tokens with the ITT CMS, set by `AuthServiceBaseURL`. It replaced the Zitadel-backed auth-service and keeps its contract. This keeps identity resolution centralized outside this repository.
 
 ### AWS SSM
 

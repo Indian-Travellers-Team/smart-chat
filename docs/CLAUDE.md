@@ -31,8 +31,8 @@ Keep the service stable while evolving the `v2` chat and `v2/client` flows. The 
 
 - `v1` chat uses the legacy middleware path with `internal/store`
 - `v2/chat` uses persisted sessions from the database
-- `v2/client` auth is validated through the auth-service Zitadel integration
-- for token validation changes, prefer the auth-service integration path rather than adding local JWT verification logic
+- `v2/client` auth is validated by the ITT CMS (`POST /api/v1/token/validate`), through `internal/authservice/zitadel` wrapped in `auth_user_conversation.SyncingValidator`, which keeps `auth_users` in step with the CMS
+- for token validation changes, prefer that integration path rather than adding local JWT verification logic
 
 ### Database Changes
 
@@ -86,7 +86,7 @@ go test ./tests/test_handlers
 - do not add non-idempotent startup migrations
 - do not break the shape of existing client/admin JSON contracts without a deliberate migration plan
 - do not add more inline secrets or environment-specific values to code if configuration can be externalized instead
-- do not bypass the centralized auth-service token validation path for internal endpoints unless explicitly required
+- do not bypass the centralized CMS token validation path for internal endpoints unless explicitly required
 
 ## Useful Mental Model
 

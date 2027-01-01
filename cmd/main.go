@@ -59,6 +59,8 @@ func main() {
 		&models.FunctionCall{},
 		&models.Button{},
 		&models.ConvAnalysis{},
+		&models.AuthRole{},
+		&models.AuthUser{},
 		&models.AuthUserConversation{},
 	)
 	if err != nil {
@@ -104,10 +106,12 @@ func main() {
 	analyticsService := analytics.NewAnalyticsService(db)
 	us := userService.NewUserService(db)
 	authUserConversationService := authUserConversation.NewService(db)
-	tokenValidator, err := zitadel.NewService(context.Background(), zitadel.ZitadelConfig{AuthServiceBaseURL: cfg.AuthServiceBaseURL})
+	// AuthServiceBaseURL points at the ITT CMS, which validates its own access tokens.
+	cmsValidator, err := zitadel.NewService(context.Background(), zitadel.ZitadelConfig{AuthServiceBaseURL: cfg.AuthServiceBaseURL})
 	if err != nil {
 		log.Fatalf("Failed to initialize auth service token validator: %v", err)
 	}
+	tokenValidator := authUserConversation.NewSyncingValidator(cmsValidator, authUserConversationService)
 
 	humanService := human.NewHumanService(db)
 
